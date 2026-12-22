@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Consola privada para administrar un proveedor de internet inalámbrico: clientes, planes, cobranza y los routers MikroTik."
+    data-content-es="Consola privada para administrar un proveedor de internet inalámbrico: clientes, planes, cobranza y los routers MikroTik."
+    data-content-en="A private console for managing a wireless internet provider’s customers, plans, billing and MikroTik routers.">
+  <title>Bolt Internet — Alejandro López Zacarías</title>
+  <meta property="og:type" content="website" data-content-es="website" data-content-en="website">
+  <meta property="og:title" content="Bolt Internet" data-content-es="Bolt Internet" data-content-en="Bolt Internet">
+  <meta property="og:description" content="Consola privada para administrar un proveedor de internet inalámbrico: clientes, planes, cobranza y los routers MikroTik."
+    data-content-es="Consola privada para administrar un proveedor de internet inalámbrico: clientes, planes, cobranza y los routers MikroTik."
+    data-content-en="A private console for managing a wireless internet provider’s customers, plans, billing and MikroTik routers.">
+  <meta property="og:image" content="assets/bolt/panel.png" data-content-es="assets/bolt/panel.png" data-content-en="assets/bolt/panel.png">
+  <meta property="og:image:alt" content="Ilustración de una antena conectada a cuatro puntos de la red de Bolt Internet."
+    data-content-es="Ilustración de una antena conectada a cuatro puntos de la red de Bolt Internet."
+    data-content-en="An antenna connected to four nodes on the Bolt Internet network.">
+  <meta property="og:locale" content="es_MX"
+    data-content-es="es_MX"
+    data-content-en="en_US">
+  <script src="language.js"></script>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <script>
+    (function () {
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // El almacenamiento puede estar bloqueado por el navegador.
+      }
+
+      if (selectedTheme !== "light" && selectedTheme !== "dark") {
+        selectedTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+
+      document.documentElement.dataset.theme = selectedTheme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="localized-page">
+  <header class="site-header portfolio-header home-header">
+    <div class="container header-inner">
+      <a class="brand" data-language-link href="index.html#inicio">Alejandro López Zacarías</a>
+      <nav class="site-nav" aria-label="Navegación principal" data-aria-label-es="Navegación principal" data-aria-label-en="Main navigation">
+        <a data-language-link href="index.html#proyectos"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a data-language-link href="index.html#sobre-mi"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><span lang="es">Sobre mí</span><span lang="en">About me</span></a>
+        <a data-language-link href="index.html#contacto"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        <!-- TODO: añadir el enlace de descarga cuando esté disponible el CV. -->
+      </nav>
+      <div class="site-controls">
+        <button class="button language-toggle" id="language-toggle" type="button" aria-label="Cambiar a inglés"
+          data-aria-label-es="Cambiar a inglés" data-aria-label-en="Switch to Spanish" hidden><span lang="es">EN</span><span lang="en">ES</span></button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" hidden>
+          <svg data-lucide="moon" class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"></path>
+          </svg>
+          <svg data-lucide="sun" class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container project-detail">
+    <header class="detail-hero">
+      <h1>Bolt Internet</h1>
+      <p>
+        <span lang="es">Consola privada para administrar un proveedor de internet inalámbrico: clientes, planes, cobranza y los routers MikroTik.</span>
+        <span lang="en">A private console for managing a wireless internet provider’s customers, plans, billing and MikroTik routers.</span>
+      </p>
+      <dl class="case-meta case-meta-3">
+        <div>
+          <dt data-i18n="pj.role">Rol</dt>
+          <dd>
+            <span lang="es">Desarrollador full stack (diseño, desarrollo y despliegue)</span>
+            <span lang="en">Full-stack developer (design, development and deployment)</span>
+          </dd>
+        </div>
+        <div>
+          <dt data-i18n="pj.status">Estado</dt>
+          <dd><span lang="es">En uso</span><span lang="en">In use</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="pj.tech">Tecnologías</dt>
+          <dd>React 19, vinext, Tailwind CSS 4, Drizzle ORM, Cloudflare Workers / D1, Ubuntu + systemd, RouterOS 6 <span lang="es">y</span><span lang="en">and</span> 7</dd>
+        </div>
+      </dl>
+    </header>
+
+    <figure class="detail-shot case-illustration">
+      <img src="assets/bolt/panel.png" width="1280" height="800" alt="Ilustración de una antena conectada a cuatro puntos de la red de Bolt Internet."
+        data-alt-es="Ilustración de una antena conectada a cuatro puntos de la red de Bolt Internet." data-alt-en="An antenna connected to four nodes on the Bolt Internet network.">
+      <figcaption><span lang="es">Panel con datos de prueba</span><span lang="en">Dashboard with test data</span></figcaption>
+    </figure>
+
+    <section class="case-row">
+      <h2><span lang="es">El problema</span><span lang="en">The problem</span></h2>
+      <div class="case-body">
+        <p>
+          <span lang="es">Un proveedor de internet pequeño lleva clientes, pagos y velocidades a mano, y entra a cada router para cambiar un plan o cortar el servicio por falta de pago. Es lento y fácil equivocarse.</span>
+          <span lang="en">A small internet provider tracks customers, payments and speeds by hand. Staff have to log in to each router to change a plan or suspend service for nonpayment. It takes time and mistakes are easy to make.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Qué hace</span><span lang="en">What it does</span></h2>
+      <ul class="case-list">
+        <li>
+          <span lang="es">Permite dar de alta clientes y buscarlos por nombre, código o IP.</span>
+          <span lang="en">Staff can register customers and find them by name, code or IP address.</span>
+        </li>
+        <li>
+          <span lang="es">Aplica automáticamente los planes de velocidad en los routers MikroTik.</span>
+          <span lang="en">Bolt automatically applies speed plans to MikroTik routers.</span>
+        </li>
+        <li>
+          <span lang="es">Detecta las velocidades que ya existen en el router y las convierte en planes.</span>
+          <span lang="en">It detects existing speed settings on the router and turns them into plans.</span>
+        </li>
+        <li>
+          <span lang="es">Gestiona la cobranza y los pagos, con corte y reactivación automáticos del servicio.</span>
+          <span lang="en">It handles billing and payments, with automatic service suspension and reactivation.</span>
+        </li>
+        <li>
+          <span lang="es">Genera fichas Hotspot de 1 hora, 1 día y 7 días para imprimir y vender.</span>
+          <span lang="en">Staff can print and sell Hotspot vouchers valid for 1 hour, 1 day or 7 days.</span>
+        </li>
+        <li>
+          <span lang="es">Aplica permisos específicos para cinco roles: Administrador, Operador NOC, Cobranza, Técnico o Auditor.</span>
+          <span lang="en">Bolt enforces permissions for five roles: Administrator, NOC Operator, Billing Specialist, Technician and Auditor.</span>
+        </li>
+        <li>
+          <span lang="es">Registra los cambios en una bitácora.</span>
+          <span lang="en">It records changes in an audit log.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Cómo funciona</span><span lang="en">How it works</span></h2>
+      <div class="case-body">
+        <ol class="case-flow bolt-flow">
+          <li><span lang="es">Script en el MikroTik</span><span lang="en">Script on the MikroTik router</span></li>
+          <li><span lang="es">HTTPS cada minuto</span><span lang="en">HTTPS every minute</span></li>
+          <li><span lang="es">Bolt (en la nube)</span><span lang="en">Bolt (in the cloud)</span></li>
+        </ol>
+        <p>
+          <span lang="es">Bolt nunca entra al router. El MikroTik llama a Bolt cada minuto con su token, pregunta si hay trabajo, lo hace y confirma. Si algo falla, no confirma y Bolt lo vuelve a intentar. Así no hay que abrir Winbox ni la API del router a internet.</span>
+          <span lang="en">Bolt never logs in to the router. Every minute, the MikroTik router uses its token to check for work, run any pending jobs and confirm completion. If something fails, the router sends no confirmation and Bolt retries the job. This keeps Winbox and the router API off the public internet.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="case-row">
+      <h2 data-i18n="pj.decisions">Decisiones técnicas</h2>
+      <dl class="case-decisions">
+        <div>
+          <dt><span lang="es">Conexión saliente desde el router</span><span lang="en">Outbound connection from the router</span></dt>
+          <dd>
+            <span lang="es">No se expone nada de la red del cliente.</span>
+            <span lang="en">The customer’s network stays private.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Cola de trabajos idempotente</span><span lang="en">Idempotent job queue</span></dt>
+          <dd>
+            <span lang="es">Repetir una orden nunca la aplica dos veces.</span>
+            <span lang="en">Retrying a command never applies it twice.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Permisos mínimos</span><span lang="en">Least privilege</span></dt>
+          <dd>
+            <span lang="es">El script solo puede crear colas con prefijo <code>NODO-</code> y manejar su propia lista de cortes. No acepta comandos libres.</span>
+            <span lang="en">The script can only create queues with the <code>NODO-</code> prefix and manage its own suspension list. It rejects arbitrary commands.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Corte por lista de direcciones</span><span lang="en">Suspension by address list</span></dt>
+          <dd>
+            <span lang="es">La cola de velocidad sigue activa y el cliente nunca queda sin límite.</span>
+            <span lang="en">The speed queue stays active, so the customer’s speed limit always applies.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Modo simulación y prueba en seco</span><span lang="en">Simulation mode and dry runs</span></dt>
+          <dd>
+            <span lang="es">Se prueba todo sin tocar un router real.</span>
+            <span lang="en">The entire workflow can be tested without touching a live router.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">RouterOS 6 y 7</span><span lang="en">RouterOS 6 and 7</span></dt>
+          <dd>
+            <span lang="es">Compatible con ambas versiones.</span>
+            <span lang="en">Works with both versions.</span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Seguridad</span><span lang="en">Security</span></h2>
+      <ul class="case-list">
+        <li>
+          <span lang="es">Bolt tiene su propio inicio de sesión con contraseñas protegidas y cookies de sesión HttpOnly.</span>
+          <span lang="en">Bolt has its own sign-in system with protected passwords and HttpOnly session cookies.</span>
+        </li>
+        <li>
+          <span lang="es">El token de cada router se muestra una sola vez. Bolt solo guarda su hash SHA-256.</span>
+          <span lang="en">Each router token is shown once. Bolt stores only its SHA-256 hash.</span>
+        </li>
+        <li>
+          <span lang="es">Las credenciales del router nunca llegan al navegador.</span>
+          <span lang="en">Router credentials never reach the browser.</span>
+        </li>
+        <li>
+          <span lang="es">Antes de habilitar cambios en el router real, se definen las IP protegidas y el rango permitido.</span>
+          <span lang="en">Protected IP addresses and the allowed range must be set before enabling writes to a live router.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Lo que aprendí</span><span lang="en">What I learned</span></h2>
+      <div class="case-body">
+        <p>
+          <span lang="es">Aprendí a integrar software con equipos de red reales y a diseñar reintentos idempotentes para recuperarme de fallos sin duplicar cambios. Trabajar con usuarios no técnicos me enseñó a explicar cada acción en términos de su trabajo diario.</span>
+          <span lang="en">I learned to integrate software with physical network equipment and design idempotent retries that recover from failures without duplicating changes. Working with nontechnical users taught me to explain each action in terms of their daily tasks.</span>
+        </p>
+      </div>
+    </section>
+
+    <footer class="detail-section">
+      <p>
+        <span lang="es">El código es privado porque es un sistema en uso. Con gusto lo muestro en una entrevista.</span>
+        <span lang="en">The code is private because the system is in use. I’d be happy to walk you through it in an interview.</span>
+      </p>
+      <div class="detail-actions case-actions">
+        <a class="button button-primary" href="index.html#contacto" data-language-link><span lang="es">Contactar</span><span lang="en">Get in touch</span></a>
+        <a class="button" href="index.html#proyectos" data-language-link><span lang="es">← Volver a proyectos</span><span lang="en">← Back to projects</span></a>
+      </div>
+    </footer>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Alejandro López Zacarías</span>
+      <span class="footer-note"><span lang="es">Hecho con HTML y CSS</span><span lang="en">Built with HTML and CSS</span></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // Si el almacenamiento está bloqueado, se usa la preferencia del sistema.
+      }
+
+      function updateToggle() {
+        var isDark = root.dataset.theme === "dark";
+        toggle.setAttribute("aria-label", root.lang === "en"
+          ? (isDark ? "Switch to light theme" : "Switch to dark theme")
+          : (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"));
+      }
+
+      function syncSystemTheme() {
+        if (selectedTheme !== "dark" && selectedTheme !== "light") {
+          root.dataset.theme = systemTheme.matches ? "light" : "dark";
+        }
+        updateToggle();
+      }
+
+      document.addEventListener("portfolio-language-change", updateToggle);
+      syncSystemTheme();
+      toggle.hidden = false;
+      systemTheme.addEventListener("change", syncSystemTheme);
+
+      toggle.addEventListener("click", function () {
+        selectedTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = selectedTheme;
+        updateToggle();
+
+        try {
+          window.localStorage.setItem("theme", selectedTheme);
+        } catch {
+          // La selección sigue activa en esta página.
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

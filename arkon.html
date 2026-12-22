@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-text-es="Arkon · Agente de programación de código abierto" data-text-en="Arkon · Open-source coding agent">Arkon · Agente de programación de código abierto</title>
+  <meta name="description" content="Arkon es un agente de programación gratuito y de código abierto. Úsalo como editor o extensión de VS Code y revisa cada cambio antes de aceptarlo."
+    data-content-es="Arkon es un agente de programación gratuito y de código abierto. Úsalo como editor o extensión de VS Code y revisa cada cambio antes de aceptarlo."
+    data-content-en="Arkon is a free, open-source coding agent. Use it as an editor or a VS Code extension and review every change before accepting it.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Arkon">
+  <meta property="og:locale" content="es_MX" data-content-es="es_MX" data-content-en="en_US">
+  <meta property="og:locale:alternate" content="en_US" data-content-es="en_US" data-content-en="es_MX">
+  <meta property="og:title" content="Arkon · Agente de programación de código abierto"
+    data-content-es="Arkon · Agente de programación de código abierto" data-content-en="Arkon · Open-source coding agent">
+  <meta property="og:description" content="Claude planea, Codex programa y tú revisas cada cambio. Descarga el editor Arkon o instala la extensión para VS Code."
+    data-content-es="Claude planea, Codex programa y tú revisas cada cambio. Descarga el editor Arkon o instala la extensión para VS Code."
+    data-content-en="Claude plans, Codex codes, and you review every change. Download the Arkon editor or install the VS Code extension.">
+  <meta property="og:image" content="assets/arkon-editor.png">
+  <meta property="og:image:alt" content="Editor Arkon con el chat, cambios de código y vista previa de la revisión"
+    data-content-es="Editor Arkon con el chat, cambios de código y vista previa de la revisión"
+    data-content-en="Arkon editor with the chat, code changes, and a review preview">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="3200">
+  <meta property="og:image:height" content="2000">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arkon · Agente de programación de código abierto"
+    data-content-es="Arkon · Agente de programación de código abierto" data-content-en="Arkon · Open-source coding agent">
+  <meta name="twitter:description" content="Claude planea, Codex programa y tú revisas cada cambio. Descarga el editor Arkon o instala la extensión para VS Code."
+    data-content-es="Claude planea, Codex programa y tú revisas cada cambio. Descarga el editor Arkon o instala la extensión para VS Code."
+    data-content-en="Claude plans, Codex codes, and you review every change. Download the Arkon editor or install the VS Code extension.">
+  <meta name="twitter:image" content="assets/arkon-editor.png">
+  <meta name="twitter:image:alt" content="Editor Arkon con el chat, cambios de código y vista previa de la revisión"
+    data-content-es="Editor Arkon con el chat, cambios de código y vista previa de la revisión"
+    data-content-en="Arkon editor with the chat, code changes, and a review preview">
+  <script src="language.js"></script>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      try {
+        const theme = localStorage.getItem("theme") || localStorage.getItem("portfolio-theme");
+        if (theme === "light" || theme === "dark") root.dataset.themeChoice = theme;
+      } catch {
+        // La página funciona con los valores predeterminados si se bloquea el almacenamiento.
+      }
+      root.dataset.theme = root.dataset.themeChoice ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    })();
+  </script>
+</head>
+<body class="ak-page localized-page">
+  <a class="ak-skip button" href="#inicio"><span lang="es">Saltar al contenido</span><span lang="en">Skip to content</span></a>
+  <header class="site-header portfolio-header ak-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">Arkon</a>
+      <div class="site-controls">
+        <button class="button language-toggle" id="language-toggle" type="button" aria-label="Cambiar a inglés"
+          data-aria-label-es="Cambiar a inglés" data-aria-label-en="Switch to Spanish" hidden><span lang="es">EN</span><span lang="en">ES</span></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" hidden>
+          <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M6.3 17.7l-1.4 1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+      </div>
+      <nav class="site-nav" id="ak-nav" aria-label="Navegación principal"
+        data-aria-label-es="Navegación principal" data-aria-label-en="Main navigation">
+        <a href="#funciones"><span lang="es">Funciones</span><span lang="en">Features</span></a>
+        <a href="#descargas"><span lang="es">Descargas</span><span lang="en">Downloads</span></a>
+        <a href="#faq">FAQ</a>
+        <a href="#apoyar" data-i18n="ak.sup.link">Apoyar</a>
+        <a href="index.html" data-language-link data-i18n="ak.portfolio">Portafolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container ak-main" id="inicio" tabindex="-1">
+    <section class="ak-hero" aria-labelledby="titulo-arkon">
+      <h1 id="titulo-arkon">Arkon</h1>
+      <p class="ak-lead" lang="es">Un agente de programación que te deja revisar cada cambio antes de aceptarlo.</p>
+      <p class="ak-lead" lang="en">A coding agent that lets you review every change before accepting it.</p>
+      <p class="ak-editions" lang="es">Gratis y de código abierto. Úsalo como editor independiente o como extensión para VS Code.</p>
+      <p class="ak-editions" lang="en">Free and open source. Use it as a standalone editor or as a VS Code extension.</p>
+      <dl class="case-meta case-meta-3">
+        <div><dt data-i18n="pj.role">Rol</dt><dd data-i18n="ak.role.value">Diseño y desarrollo</dd></div>
+        <div><dt data-i18n="pj.status">Estado</dt><dd data-i18n="proj.arkon.badge">Código abierto</dd></div>
+        <div><dt data-i18n="pj.tech">Tecnologías</dt><dd>Node.js, VS Code API, <span data-i18n="proj.arkon.ai">IA</span></dd></div>
+      </dl>
+      <div class="ak-actions">
+        <a class="button button-primary" href="#descargas" id="ak-download-cta"><span lang="es">Descargar</span><span lang="en">Download</span></a>
+        <a class="button" rel="noopener" href="https://github.com/A-L-Z/arkon-editor"><span lang="es">Ver en GitHub</span><span lang="en">View on GitHub</span></a>
+      </div>
+      <figure class="ak-shot">
+        <img src="assets/arkon-editor.png" width="3200" height="2000"
+          alt="Interfaz del editor de código Arkon con asistente de IA" data-i18n-alt="proj.arkon.alt">
+      </figure>
+    </section>
+
+
+    <section class="case-row">
+      <h2 data-i18n="pj.architecture">Arquitectura</h2>
+      <ol class="case-flow"><li>Arkon</li><li><span data-i18n="ak.plan">Plan de Claude</span></li><li><span data-i18n="ak.code">Código de Codex</span></li><li><span data-i18n="ak.review">Revisión</span></li></ol>
+    </section>
+    <section class="case-row">
+      <h2 data-i18n="pj.decisions">Decisiones técnicas</h2>
+      <dl class="case-decisions"><div><dt>VS Code API</dt><dd><span data-i18n="ak.api">Arkon también se puede usar como extensión de VS Code.</span></dd></div><div><dt><span data-i18n="ak.control">Cambios</span></dt><dd><span data-i18n="ak.diff">Puedes revisar los cambios antes de aceptarlos.</span></dd></div></dl>
+    </section>
+    <section class="section ak-section ak-workflow" id="como-funciona" aria-labelledby="titulo-flujo">
+      <h2 id="titulo-flujo"><span lang="es">Cómo funciona</span><span lang="en">How it works</span></h2>
+      <ol class="ak-steps" role="list">
+        <li class="ak-step">
+          <h3><span lang="es">Describes lo que quieres</span><span lang="en">Describe what you want</span></h3>
+          <p lang="es">Abre tu proyecto y escribe o dicta el cambio que necesitas.</p>
+          <p lang="en">Open your project and type or dictate the change you need.</p>
+        </li>
+        <li class="ak-step">
+          <h3><span lang="es">Claude planea y Codex programa</span><span lang="en">Claude plans and Codex codes</span></h3>
+          <p lang="es">Grok ayuda con tareas pequeñas. Cada persona usa sus propias cuentas.</p>
+          <p lang="en">Grok helps with small tasks. Everyone uses their own accounts.</p>
+        </li>
+        <li class="ak-step">
+          <h3><span lang="es">Revisas y lo subes</span><span lang="en">Review and push</span></h3>
+          <p lang="es">Revisa cada cambio, acepta lo que quieras conservar y súbelo a GitHub.</p>
+          <p lang="en">Review each change, accept what you want to keep, and push it to GitHub.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section ak-section" id="funciones" aria-labelledby="titulo-funciones">
+      <h2 id="titulo-funciones"><span lang="es">Funciones</span><span lang="en">Features</span></h2>
+      <div class="ak-features">
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f1.t">Varios proyectos a la vez</h3>
+          <p data-i18n="ak.f1.d">Las tareas siguen al cerrar el proyecto. En Inicio ves qué hace cada uno.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f2.t">La IA en vivo</h3>
+          <p data-i18n="ak.f2.d">Ves qué lee, edita y ejecuta la IA y la corriges a media tarea.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f3.t">Especificación primero</h3>
+          <p data-i18n="ak.f3.d">Apruebas requisitos, diseño y tareas antes de programar.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f4.t">Revisas cada cambio</h3>
+          <p data-i18n="ak.f4.d">Ves líneas + y −, puntos de restauración y pruebas automáticas.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f5.t">Ojos</h3>
+          <p data-i18n="ak.f5.d">La IA revisa capturas de escritorio, tableta y móvil y corrige fallos visuales.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f6.t">Pull requests</h3>
+          <p data-i18n="ak.f6.d">Ves el diff, comentas en línea y pides una revisión con IA.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f7.t">Automatizaciones</h3>
+          <p data-i18n="ak.f7.d">Al guardar, revisa seguridad y pruebas. También trabaja en issues de GitHub.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f8.t">Cualquier agente</h3>
+          <p data-i18n="ak.f8.d">Usa Claude Code, Codex, Grok, Gemini o agentes ACP.</p>
+        </article>
+        <article class="panel ak-card">
+          <h3 data-i18n="ak.f9.t">IA local</h3>
+          <p data-i18n="ak.f9.d">Usa Ollama o LM Studio sin conexión a internet.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section ak-section ak-split" id="privacidad" aria-labelledby="titulo-seguridad">
+      <h2 id="titulo-seguridad"><span lang="es">Privacidad y seguridad</span><span lang="en">Privacy and security</span></h2>
+      <ul class="ak-guarantees">
+        <li><p data-i18n="ak.priv.telemetry">Sin telemetría: Arkon no envía datos por su cuenta.</p></li>
+        <li><p data-i18n="ak.priv.accounts">Usas tus propias cuentas; nada pasa por servidores de Arkon.</p></li>
+        <li><p lang="es">Tus claves se quedan en tu computadora.</p>
+          <p lang="en">Your keys stay on your computer.</p></li>
+        <li><p lang="es">Arkon bloquea el envío de archivos <code>.env</code>.</p>
+          <p lang="en">Arkon blocks the transmission of <code>.env</code> files.</p></li>
+        <li><p lang="es">Puedes deshacer cualquier cambio.</p>
+          <p lang="en">You can undo any change.</p></li>
+        <li><p lang="es">Arkon verifica las actualizaciones con SHA-256.</p>
+          <p lang="en">Arkon verifies updates with SHA-256.</p></li>
+      </ul>
+    </section>
+
+    <section class="section ak-section" id="descargas" aria-labelledby="titulo-descargas">
+      <h2 id="titulo-descargas"><span lang="es">Descargas</span><span lang="en">Downloads</span></h2>
+      <p>
+        <span role="status">
+          <span id="ak-release-fallback" data-i18n="ak.latest">Última versión</span>
+          <span id="ak-release" hidden><span data-i18n="ak.version">Versión</span> <span id="ak-tag"></span></span>
+        </span>
+        · <a rel="noopener" href="https://github.com/A-L-Z/arkon-editor/releases"><span lang="es">Ver publicaciones en GitHub</span><span lang="en">View releases on GitHub</span></a>
+      </p>
+      <div class="ak-downloads">
+        <article class="panel ak-download" id="descargas-windows" data-os="windows" tabindex="-1">
+          <div class="ak-platform"><h3>Windows</h3><small class="ak-current" hidden><span lang="es">Tu sistema</span><span lang="en">Your system</span></small></div>
+          <p class="ak-target" data-i18n="ak.dl.win">Windows 10 y 11 (64 bits)</p>
+          <a class="button" rel="noopener" href="https://github.com/A-L-Z/arkon-editor/releases/latest/download/Arkon-Windows-x64.exe"><span data-i18n="ak.dl.btn">Descargar</span><span class="ak-link-context"> Windows</span></a>
+        </article>
+        <article class="panel ak-download" id="descargas-macos" data-os="macos" tabindex="-1">
+          <div class="ak-platform"><h3>Mac</h3><small class="ak-current" hidden><span lang="es">Tu sistema</span><span lang="en">Your system</span></small></div>
+          <p class="ak-target" data-i18n="ak.dl.mac">Mac con Apple Silicon (M1–M4)</p>
+          <a class="button" rel="noopener" href="https://github.com/A-L-Z/arkon-editor/releases/latest/download/Arkon-Mac-AppleSilicon.dmg"><span data-i18n="ak.dl.btn">Descargar</span><span class="ak-link-context"> Mac</span></a>
+        </article>
+        <article class="panel ak-download" id="descargas-linux" data-os="linux" tabindex="-1">
+          <div class="ak-platform"><h3>Linux</h3><small class="ak-current" hidden><span lang="es">Tu sistema</span><span lang="en">Your system</span></small></div>
+          <p class="ak-target" data-i18n="ak.dl.linux">Ubuntu, Debian y derivados (64 bits)</p>
+          <a class="button" rel="noopener" href="https://github.com/A-L-Z/arkon-editor/releases/latest/download/Arkon-Linux-x64.deb"><span data-i18n="ak.dl.btn">Descargar</span><span class="ak-link-context"> Linux</span></a>
+        </article>
+        <article class="panel ak-download ak-extension" data-os="vsix">
+          <h3><span lang="es">Extensión para VS Code</span><span lang="en">VS Code extension</span></h3>
+          <p><a id="ak-vsix" rel="noopener" href="https://github.com/A-L-Z/arkon/releases/latest"><span lang="es">Descargar .vsix</span><span lang="en">Download .vsix</span></a></p>
+          <p lang="es">Abre <strong>Extensiones</strong> en VS Code, elige <strong>Instalar desde VSIX…</strong> en el menú de tres puntos y selecciona el archivo.</p>
+          <p lang="en">Open <strong>Extensions</strong> in VS Code, choose <strong>Install from VSIX…</strong> from the three-dot menu, and select the file.</p>
+        </article>
+      </div>
+      <div class="ak-notes">
+        <p lang="es"><strong>Requisitos.</strong> Una cuenta de Claude, de Codex o de ambos. Para el modo privado puedes usar Ollama o LM Studio.</p>
+        <p lang="en"><strong>Requirements.</strong> A Claude account, a Codex account, or both. For private mode, you can use Ollama or LM Studio.</p>
+        <p lang="es"><strong>Primer inicio.</strong> En macOS y Windows, Arkon puede mostrar un aviso porque aún no está firmado. Si descargaste el archivo oficial y verificaste su suma, en macOS prueba <strong>clic derecho → Abrir</strong>. Si el aviso sigue apareciendo, ve a <strong>Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente</strong>. En Windows, en el aviso de SmartScreen elige <strong>Más información → Ejecutar de todas formas</strong> si aparece esa opción.</p>
+        <p lang="en"><strong>First launch.</strong> macOS and Windows may show a warning because Arkon is still unsigned. If you downloaded the official file and verified its checksum, on macOS try <strong>right-click → Open</strong>. If the warning persists, use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. In the Windows SmartScreen dialog, select <strong>More info → Run anyway</strong> if that option appears.</p>
+        <p lang="es">Cada publicación incluye <code>SHA256SUMS</code> para comparar la suma SHA-256 de tu descarga.</p>
+        <p lang="en">Each release includes <code>SHA256SUMS</code> so you can compare your download’s SHA-256 checksum.</p>
+        <p id="ak-checksums" hidden><a rel="noopener" href="https://github.com/A-L-Z/arkon-editor/releases/latest/download/SHA256SUMS"><code>SHA256SUMS</code></a></p>
+        <p lang="es">En Mac, si ya verificaste la descarga y el aviso persiste, ejecuta este comando en Terminal.</p>
+        <p lang="en">On Mac, if you’ve verified the download and the warning persists, run this command in Terminal.</p>
+        <div class="ak-code">
+          <pre><code id="ak-command">xattr -cr /Applications/Arkon.app</code></pre>
+          <span role="status"><button class="button" id="ak-copy" type="button" data-i18n="ak.copy" hidden>Copiar</button></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ak-section ak-split" id="faq" aria-labelledby="titulo-preguntas">
+      <h2 id="titulo-preguntas"><span lang="es">Preguntas frecuentes</span><span lang="en">Frequently asked questions</span></h2>
+      <div class="ak-faq">
+        <details>
+          <summary data-i18n="ak.faq.signed.q">¿Es seguro instalarlo si no está firmado?</summary>
+          <p data-i18n="ak.faq.signed.a">Sí. Firmar cuesta dinero y Arkon es gratis. Los instaladores se compilan en GitHub a la vista de todos, cada versión publica sus huellas SHA-256 y Arkon las comprueba al actualizarse.</p>
+        </details>
+        <details>
+          <summary><span lang="es">¿Es gratis?</span><span lang="en">Is it free?</span></summary>
+          <p lang="es">Sí. Arkon es gratuito y de código abierto.</p>
+          <p lang="en">Yes. Arkon is free and open source.</p>
+        </details>
+        <details>
+          <summary><span lang="es">¿Necesito pagar Claude o Codex?</span><span lang="en">Do I need to pay for Claude or Codex?</span></summary>
+          <p lang="es">Usas tus propias cuentas y el acceso depende del plan de cada servicio. Puedes usar modelos locales con Ollama o LM Studio.</p>
+          <p lang="en">You use your own accounts, and access depends on each service’s plan. You can use local models with Ollama or LM Studio.</p>
+        </details>
+        <details>
+          <summary><span lang="es">¿Mis claves están seguras?</span><span lang="en">Are my keys safe?</span></summary>
+          <p lang="es">Tus claves se quedan en tu computadora y Arkon bloquea el envío de archivos <code>.env</code>.</p>
+          <p lang="en">Your keys stay on your computer, and Arkon blocks the transmission of <code>.env</code> files.</p>
+        </details>
+        <details>
+          <summary><span lang="es">¿Funciona sin internet?</span><span lang="en">Does it work offline?</span></summary>
+          <p lang="es">Sí. Con Ollama o LM Studio y un modelo ya descargado, puedes trabajar en modo privado sin conexión. Los servicios en la nube y GitHub requieren internet.</p>
+          <p lang="en">Yes. With Ollama or LM Studio and a model you’ve already downloaded, you can work offline in private mode. Cloud services and GitHub require internet access.</p>
+        </details>
+        <details>
+          <summary><span lang="es">¿En qué se diferencia de la extensión?</span><span lang="en">How is the editor different from the extension?</span></summary>
+          <p lang="es">El editor independiente se basa en VSCodium, tiene una interfaz de estilo Zed e instala extensiones de VS Code. La extensión añade el agente al VS Code que ya usas.</p>
+          <p lang="en">The standalone editor is based on VSCodium, has a Zed-style interface, and supports VS Code extensions. The extension adds the agent to your existing VS Code setup.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section ak-section ak-support" id="apoyar" aria-labelledby="titulo-apoyar">
+      <h2 id="titulo-apoyar" data-i18n="ak.sup.title">Apoya a Arkon</h2>
+      <p data-i18n="ak.sup.text">Arkon es gratis y de código abierto, y lo hago yo solo. Desarrollarlo cuesta: pruebo cada versión con Claude y Codex, que consumen tokens, y compilo los instaladores para Windows, Mac y Linux. Si Arkon te ahorra tiempo, tu apoyo me ayuda a seguir: nuevas funciones, la versión para Android y firmar los instaladores para que no salgan avisos.</p>
+      <div class="ak-actions">
+        <a class="button button-primary" href="https://github.com/sponsors/A-L-Z" target="_blank" rel="noopener" data-i18n="ak.sponsor" aria-label="Patrocinar en GitHub" data-aria-label-es="Patrocinar en GitHub" data-aria-label-en="Sponsor on GitHub">Patrocinar en GitHub</a>
+        <a class="button" href="https://paypal.me/SupportArkon" target="_blank" rel="noopener" data-i18n="ak.paypal" aria-label="Donar con PayPal" data-aria-label-es="Donar con PayPal" data-aria-label-en="Donate with PayPal">Donar con PayPal</a>
+      </div>
+      <p class="ak-note" data-i18n="ak.sup.note">GitHub Sponsors permite apoyo mensual o de una sola vez. PayPal sirve para una donación única.</p>
+      <p class="ak-note"><span data-i18n="ak.sup.intro">También ayuda mucho</span> <a target="_blank" rel="noopener" href="https://github.com/A-L-Z/arkon" data-i18n="ak.sup.star">darle una estrella en GitHub</a>, <a target="_blank" rel="noopener" href="https://github.com/A-L-Z/arkon/issues" data-i18n="ak.sup.issues">reportar errores</a> <span data-i18n="ak.sup.share">y contarle a otros programadores.</span></p>
+    </section>
+
+    <div class="detail-actions case-actions">
+      <a class="button" href="index.html#proyectos" data-language-link data-i18n="pj.back">← Volver a proyectos</a>
+      <a class="button button-primary" href="index.html#contacto" data-language-link data-i18n="pj.contact">Contactar</a>
+    </div>
+  </main>
+
+  <footer class="ak-footer">
+    <div class="container">
+      <nav id="ak-footer-nav" aria-label="Enlaces del proyecto"
+        data-aria-label-es="Enlaces del proyecto" data-aria-label-en="Project links">
+        <a rel="noopener" href="https://github.com/A-L-Z/arkon-editor">GitHub</a>
+        <a rel="noopener" href="https://opensource.org/license/mit"><span lang="es">Licencia MIT</span><span lang="en">MIT License</span></a>
+        <a href="index.html#proyectos" data-language-link><span lang="es">Volver al portafolio</span><span lang="en">Back to the portfolio</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeButton = document.getElementById("theme-toggle");
+      const downloadButton = document.getElementById("ak-download-cta");
+      const releaseStatus = document.getElementById("ak-release");
+      const releaseFallback = document.getElementById("ak-release-fallback");
+      const systemTheme = matchMedia("(prefers-color-scheme: light)");
+      const copyButton = document.getElementById("ak-copy");
+      let copyTimer;
+
+      function translate(es, en) {
+        return root.lang === "en" ? en : es;
+      }
+
+      function save(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // La preferencia sigue activa en esta página.
+        }
+      }
+
+      function syncTheme() {
+        root.dataset.theme = root.dataset.themeChoice || (systemTheme.matches ? "light" : "dark");
+        themeButton.setAttribute("aria-label", root.dataset.theme === "dark"
+          ? translate("Cambiar a tema claro", "Switch to light theme")
+          : translate("Cambiar a tema oscuro", "Switch to dark theme"));
+      }
+
+      function detectPlatform() {
+        const userAgent = navigator.userAgent;
+        if (/Android|iPad|iPhone|iPod|CrOS/i.test(userAgent)) return "";
+        const platform = navigator.userAgentData?.platform || navigator.platform || userAgent;
+        if (/win/i.test(platform)) return "windows";
+        if (/mac/i.test(platform) && navigator.maxTouchPoints < 2) return "macos";
+        if (/linux/i.test(platform)) return "linux";
+        return "";
+      }
+
+      const platform = detectPlatform();
+      const currentDownload = document.querySelector(`[data-os="${platform}"]`);
+      if (currentDownload) {
+        const platformName = currentDownload.querySelector("h3").textContent;
+        currentDownload.classList.add("is-detected");
+        downloadButton.hash = currentDownload.id;
+        downloadButton.querySelector('[lang="es"]').textContent = `Descargar para ${platformName}`;
+        downloadButton.querySelector('[lang="en"]').textContent = `Download for ${platformName}`;
+        currentDownload.querySelector(".ak-current").hidden = false;
+      }
+
+      async function loadRelease() {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch("https://api.github.com/repos/A-L-Z/arkon-editor/releases/latest", {
+            signal: controller.signal,
+            credentials: "omit",
+            referrerPolicy: "no-referrer"
+          });
+          if (!response.ok) return;
+          const release = await response.json();
+          const tag = release?.tag_name;
+          if (typeof tag === "string" && /^v?\d[\w.+-]{0,63}$/.test(tag)) {
+            document.getElementById("ak-tag").textContent = tag;
+            releaseFallback.hidden = true;
+            releaseStatus.hidden = false;
+          }
+
+          if (!Array.isArray(release?.assets)) return;
+          const assets = release.assets.slice(0, 100);
+          document.getElementById("ak-checksums").hidden = !assets.some(asset => asset?.name === "SHA256SUMS");
+        } catch {
+          // Los enlaces fijos funcionan incluso sin los metadatos de GitHub.
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      async function copyCommand(command) {
+        try {
+          await navigator.clipboard.writeText(command.textContent);
+          return true;
+        } catch {
+          const field = document.createElement("textarea");
+          field.value = command.textContent;
+          field.readOnly = true;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          try {
+            field.select();
+            return document.execCommand("copy");
+          } catch {
+            return false;
+          } finally {
+            field.remove();
+            copyButton.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      copyButton.hidden = false;
+      copyButton.addEventListener("click", async () => {
+        const command = document.getElementById("ak-command");
+        const copied = await copyCommand(command);
+        if (!copied) {
+          const range = document.createRange();
+          range.selectNodeContents(command);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        clearTimeout(copyTimer);
+        copyButton.textContent = window.portfolioT(copied ? "ak.copied" : "ak.manual");
+        copyTimer = setTimeout(() => {
+          copyButton.textContent = window.portfolioT("ak.copy");
+        }, 2000);
+      });
+
+      document.addEventListener("portfolio-language-change", syncTheme);
+      themeButton.addEventListener("click", () => {
+        root.dataset.themeChoice = root.dataset.theme === "dark" ? "light" : "dark";
+        save("theme", root.dataset.themeChoice);
+        syncTheme();
+      });
+      systemTheme.addEventListener("change", syncTheme);
+      syncTheme();
+      themeButton.hidden = false;
+      loadRelease();
+    })();
+  </script>
+</body>
+</html>

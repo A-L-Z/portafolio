@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de microcréditos en producción para una financiera: clientas, préstamos, cobranza en campo y contratos en PDF."
+    data-content-es="Sistema de microcréditos en producción para una financiera: clientas, préstamos, cobranza en campo y contratos en PDF."
+    data-content-en="A microloan system in production at a lending company that manages borrower records, loans, field collections and PDF contracts.">
+  <title data-text-es="Credi Mujer — Sistema de microcréditos" data-text-en="Credi Mujer — Microloan system">Credi Mujer — Sistema de microcréditos</title>
+  <meta property="og:type" content="website" data-content-es="website" data-content-en="website">
+  <meta property="og:title" content="Credi Mujer" data-content-es="Credi Mujer" data-content-en="Credi Mujer">
+  <meta property="og:description" content="Sistema de microcréditos en producción para una financiera: clientas, préstamos, cobranza en campo y contratos en PDF."
+    data-content-es="Sistema de microcréditos en producción para una financiera: clientas, préstamos, cobranza en campo y contratos en PDF."
+    data-content-en="A microloan system in production at a lending company that manages borrower records, loans, field collections and PDF contracts.">
+  <meta property="og:image" content="assets/credi-mujer/panel.png" data-content-es="assets/credi-mujer/panel.png" data-content-en="assets/credi-mujer/panel.png">
+  <meta property="og:image:alt" content="Panel de Credi Mujer con la cartera activa, los cobros del día y los próximos vencimientos."
+    data-content-es="Panel de Credi Mujer con la cartera activa, los cobros del día y los próximos vencimientos."
+    data-content-en="Credi Mujer dashboard showing the active loan portfolio, payments due today and upcoming due dates.">
+  <meta property="og:locale" content="es_MX"
+    data-content-es="es_MX"
+    data-content-en="en_US">
+  <script src="language.js"></script>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <script>
+    (function () {
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // El almacenamiento puede estar bloqueado por el navegador.
+      }
+
+      if (selectedTheme !== "light" && selectedTheme !== "dark") {
+        selectedTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+
+      document.documentElement.dataset.theme = selectedTheme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="localized-page">
+  <header class="site-header portfolio-header home-header">
+    <div class="container header-inner">
+      <a class="brand" data-language-link href="index.html#inicio">Alejandro López Zacarías</a>
+      <nav class="site-nav" aria-label="Navegación principal" data-aria-label-es="Navegación principal" data-aria-label-en="Main navigation">
+        <a data-language-link href="index.html#proyectos"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a data-language-link href="index.html#sobre-mi"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><span lang="es">Sobre mí</span><span lang="en">About me</span></a>
+        <a data-language-link href="index.html#contacto"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        <!-- TODO: añadir el enlace de descarga cuando esté disponible el CV. -->
+      </nav>
+      <div class="site-controls">
+        <button class="button language-toggle" id="language-toggle" type="button" aria-label="Cambiar a inglés"
+          data-aria-label-es="Cambiar a inglés" data-aria-label-en="Switch to Spanish" hidden><span lang="es">EN</span><span lang="en">ES</span></button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" hidden>
+          <svg data-lucide="moon" class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"></path>
+          </svg>
+          <svg data-lucide="sun" class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container project-detail">
+    <header class="detail-hero">
+      <h1>Credi Mujer</h1>
+      <p>
+        <span lang="es">Sistema de microcréditos en producción para una financiera: clientas, préstamos, cobranza en campo y contratos en PDF.</span>
+        <span lang="en">A microloan system in production at a lending company that manages borrower records, loans, field collections and PDF contracts.</span>
+      </p>
+      <dl class="case-meta case-meta-3">
+        <div>
+          <dt data-i18n="pj.role">Rol</dt>
+          <dd><span lang="es">Desarrollador full stack</span><span lang="en">Full-stack developer</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="pj.status">Estado</dt>
+          <dd><span lang="es">En producción</span><span lang="en">In production</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="pj.tech">Tecnologías</dt>
+          <dd>React + Vite, Tailwind CSS 4, Node.js + Express, PostgreSQL (Supabase) <span lang="es">y</span><span lang="en">and</span> SQLite, Puppeteer, ExcelJS, JWT</dd>
+        </div>
+      </dl>
+    </header>
+
+    <figure class="detail-shot case-illustration">
+      <img src="assets/credi-mujer/panel.png" width="1366" height="821" alt="Panel de Credi Mujer con la cartera activa, los cobros del día y los próximos vencimientos."
+        data-alt-es="Panel de Credi Mujer con la cartera activa, los cobros del día y los próximos vencimientos." data-alt-en="Credi Mujer dashboard showing the active loan portfolio, payments due today and upcoming due dates." style="filter: grayscale(1)">
+      <figcaption><span lang="es">Datos de prueba</span><span lang="en">Test data</span></figcaption>
+    </figure>
+
+    <section class="case-row">
+      <h2><span lang="es">El problema</span><span lang="en">The problem</span></h2>
+      <div class="case-body">
+        <p>
+          <span lang="es">La financiera llevaba expedientes, préstamos y cobros en papel y hojas de cálculo. Los asesores salen a cobrar a domicilio y se necesitaba saber, cada día, a quién visitar y cuánto se cobró.</span>
+          <span lang="en">The lender tracked borrower records, loans and collections on paper and in spreadsheets. Loan officers collect payments at borrowers’ homes, so the team needed to know whom to visit each day and how much they collected.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Qué hace</span><span lang="en">What it does</span></h2>
+      <ul class="case-list">
+        <li>
+          <span lang="es">Reúne la identificación, los documentos y la ubicación de cada clienta en un expediente digital.</span>
+          <span lang="en">Each borrower has a digital file with their ID, documents and location.</span>
+        </li>
+        <li>
+          <span lang="es">El simulador calcula los intereses y muestra el calendario de pagos diarios, semanales o quincenales.</span>
+          <span lang="en">The loan simulator calculates interest and shows a daily, weekly or biweekly payment schedule.</span>
+        </li>
+        <li>
+          <span lang="es">Cada asesor consulta su ruta de cobro del día y registra el resultado de cada visita.</span>
+          <span lang="en">Each loan officer can review the day’s collection route and record the outcome of each visit.</span>
+        </li>
+        <li>
+          <span lang="es">Registra pagos y multas por mora y genera reportes de caja en Excel.</span>
+          <span lang="en">It records payments and late fees and produces cash reports in Excel.</span>
+        </li>
+        <li>
+          <span lang="es">Genera contratos, pagarés y tarjetas de control en PDF.</span>
+          <span lang="en">It generates contracts, promissory notes and payment tracking cards as PDFs.</span>
+        </li>
+        <li>
+          <span lang="es">Asigna permisos según el rol de Administrador, Supervisor o Asesor y registra las acciones en una bitácora.</span>
+          <span lang="en">Permissions depend on the user’s role (Administrator, Supervisor or Loan Officer). An audit log records their actions.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Cómo funciona</span><span lang="en">How it works</span></h2>
+      <div class="case-body">
+        <ol class="case-flow">
+          <li><span lang="es">Asesor en campo (navegador)</span><span lang="en">Field loan officer (browser)</span></li>
+          <li><span lang="es">API Node.js + Express</span><span lang="en">Node.js + Express API</span></li>
+          <li>PostgreSQL</li>
+        </ol>
+        <p><span lang="es">La API usa Puppeteer para generar documentos en PDF y ExcelJS para crear reportes de caja en Excel.</span><span lang="en">The API uses Puppeteer to generate PDF documents and ExcelJS to create cash reports in Excel.</span></p>
+        <ul class="case-flow cm-aux" aria-label="Servicios conectados a la API"
+          data-aria-label-es="Servicios conectados a la API" data-aria-label-en="Services connected to the API">
+          <li>API → <span lang="es">Generador de PDF (Puppeteer)</span><span lang="en">PDF generator (Puppeteer)</span></li>
+          <li>API → <span lang="es">Reportes (ExcelJS)</span><span lang="en">Reports (ExcelJS)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="case-row">
+      <h2 data-i18n="pj.decisions">Decisiones técnicas</h2>
+      <dl class="case-decisions">
+        <div>
+          <dt><span lang="es">Base de datos híbrida</span><span lang="en">Hybrid database setup</span></dt>
+          <dd>
+            <span lang="es">Uso SQLite para desarrollar con rapidez y PostgreSQL en producción, con el mismo código.</span>
+            <span lang="en">I use SQLite for fast development and PostgreSQL in production. Both run the same application code.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Documentos en PDF desde plantillas HTML</span><span lang="en">PDFs from HTML templates</span></dt>
+          <dd>
+            <span lang="es">Las plantillas mantienen el mismo formato en todos los contratos y facilitan los cambios.</span>
+            <span lang="en">Templates keep the layout consistent across contracts and make it easy to update.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Calendarios con días festivos y zona horaria de México</span><span lang="en">Schedules that account for Mexican holidays and local time</span></dt>
+          <dd>
+            <span lang="es">Las fechas de pago caen en días hábiles.</span>
+            <span lang="en">Payments fall on business days.</span>
+          </dd>
+        </div>
+        <div>
+          <dt><span lang="es">Seguridad</span><span lang="en">Security</span></dt>
+          <dd>
+            <span lang="es">El sistema protege las contraseñas con bcrypt, gestiona las sesiones con JWT y configura los encabezados con Helmet. También limita las peticiones y valida cada dato.</span>
+            <span lang="en">The system hashes passwords with bcrypt, manages sessions with JWT and sets security headers with Helmet. It also rate-limits requests and validates every input.</span>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="case-row">
+      <h2><span lang="es">Lo que aprendí</span><span lang="en">What I learned</span></h2>
+      <div class="case-body">
+        <p>
+          <span lang="es">Aprendí a traducir la rutina de cobranza de una financiera a software. Al programar los pagos, tuve que calcular importes y fechas con precisión y cuidar los datos personales de cada clienta.</span>
+          <span lang="en">I learned how to turn a lender’s daily collection process into software. Scheduling payments taught me to calculate amounts and dates precisely and protect each borrower’s personal data.</span>
+        </p>
+      </div>
+    </section>
+
+    <footer class="detail-section">
+      <p>
+        <span lang="es">Sistema privado de un cliente; puedo mostrar una demostración en entrevista.</span>
+        <span lang="en">This is a client’s private system. I can give a demo during an interview.</span>
+      </p>
+      <div class="detail-actions case-actions">
+        <a class="button button-primary" href="index.html#contacto" data-language-link data-i18n="pj.contact">Contactar</a>
+        <a class="button" href="index.html#proyectos" data-language-link data-i18n="pj.back">← Volver a proyectos</a>
+      </div>
+    </footer>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Alejandro López Zacarías</span>
+      <span class="footer-note"><span lang="es">Hecho con HTML y CSS</span><span lang="en">Built with HTML and CSS</span></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // Si el almacenamiento está bloqueado, se usa la preferencia del sistema.
+      }
+
+      function updateToggle() {
+        var isDark = root.dataset.theme === "dark";
+        toggle.setAttribute("aria-label", root.lang === "en"
+          ? (isDark ? "Switch to light theme" : "Switch to dark theme")
+          : (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"));
+      }
+
+      function syncSystemTheme() {
+        if (selectedTheme !== "dark" && selectedTheme !== "light") {
+          root.dataset.theme = systemTheme.matches ? "light" : "dark";
+        }
+        updateToggle();
+      }
+
+      document.addEventListener("portfolio-language-change", updateToggle);
+      syncSystemTheme();
+      toggle.hidden = false;
+      systemTheme.addEventListener("change", syncSystemTheme);
+
+      toggle.addEventListener("click", function () {
+        selectedTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = selectedTheme;
+        updateToggle();
+
+        try {
+          window.localStorage.setItem("theme", selectedTheme);
+        } catch {
+          // La selección sigue activa en esta página.
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

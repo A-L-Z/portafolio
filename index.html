@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Alejandro López Zacarías, desarrollador full stack. Creo aplicaciones web y trabajo con Python." data-content-es="Portafolio de Alejandro López Zacarías, desarrollador full stack. Creo aplicaciones web y trabajo con Python." data-content-en="Portfolio of Alejandro López Zacarías, a full-stack developer. I build web applications and work with Python.">
+  <meta property="og:title" content="Alejandro López Zacarías — Desarrollador full stack" data-content-es="Alejandro López Zacarías — Desarrollador full stack" data-content-en="Alejandro López Zacarías — Full-stack developer">
+  <meta property="og:description" content="Portafolio de Alejandro López Zacarías, desarrollador full stack. Creo aplicaciones web y trabajo con Python." data-content-es="Portafolio de Alejandro López Zacarías, desarrollador full stack. Creo aplicaciones web y trabajo con Python." data-content-en="Portfolio of Alejandro López Zacarías, a full-stack developer. I build web applications and work with Python.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/credi-mujer/panel.png">
+  <meta property="og:image:alt" content="Panel de Credi Mujer con cifras ficticias de clientes, préstamos y pagos" data-content-es="Panel de Credi Mujer con cifras ficticias de clientes, préstamos y pagos" data-content-en="Credi Mujer dashboard with fictional client, loan, and payment figures">
+  <title data-text-es="Alejandro López Zacarías — Desarrollador full stack" data-text-en="Alejandro López Zacarías — Full-stack developer">Alejandro López Zacarías — Desarrollador full stack</title>
+  <script src="language.js"></script>
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="32x32">
+  <script>
+    (function () {
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // El almacenamiento puede estar bloqueado por el navegador.
+      }
+
+      if (selectedTheme !== "light" && selectedTheme !== "dark") {
+        selectedTheme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+
+      document.documentElement.dataset.theme = selectedTheme;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="localized-page">
+  <header class="site-header portfolio-header home-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">Alejandro López Zacarías</a>
+      <nav class="site-nav" aria-label="Navegación principal" data-aria-label-es="Navegación principal" data-aria-label-en="Main navigation">
+        <a href="#proyectos"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2" />
+  <path d="M8 10v4" />
+  <path d="M12 10v2" />
+  <path d="M16 10v6" />
+</svg><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="#sobre-mi"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" />
+</svg><span lang="es">Sobre mí</span><span lang="en">About me</span></a>
+        <a href="#contacto"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        <!-- TODO: añadir el enlace de descarga cuando esté disponible el CV. -->
+      </nav>
+      <div class="site-controls">
+        <button class="button language-toggle" id="language-toggle" type="button" aria-label="Cambiar a inglés"
+          data-aria-label-es="Cambiar a inglés" data-aria-label-en="Switch to Spanish" hidden><span lang="es">EN</span><span lang="en">ES</span></button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema" hidden>
+          <svg data-lucide="moon" class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"></path>
+          </svg>
+          <svg data-lucide="sun" class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="presentacion">
+      <div class="container">
+        <p class="availability"><span lang="es">Disponible para trabajo de medio tiempo · México</span><span lang="en">Available for part-time work · Mexico</span></p>
+        <h1 id="presentacion"><span lang="es">Construyo sistemas web que resuelven problemas reales de negocio.</span><span lang="en">I build web systems that solve real business problems.</span></h1>
+        <p class="intro"><span lang="es">Desarrollador full stack. Hago aplicaciones completas, de la base de datos a la interfaz, y herramientas que hacen más rápido el trabajo de programar. Trabajo con Python.</span><span lang="en">I’m a full-stack developer. I build applications from database to interface, and tools that speed up software development. I work with Python.</span></p>
+        <div class="hero-actions">
+          <a class="button button-primary button-icon" href="#proyectos">
+            <span lang="es">Ver proyectos</span><span lang="en">View projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+          </a>
+          <a class="button" href="#contacto"><span lang="es">Contactar</span><span lang="en">Get in touch</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects reveal" id="proyectos" aria-labelledby="titulo-proyectos">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="titulo-proyectos" data-i18n="proj.title">Proyectos</h2>
+          <span class="section-count" data-i18n="proj.count">03 proyectos</span>
+        </div>
+
+        <div class="project-list">
+          <article class="panel project-card" id="proyecto-arkon">
+            <img class="project-thumb" width="640" height="400" src="assets/arkon-editor.png" alt="Interfaz del editor de código Arkon con asistente de IA" data-i18n-alt="proj.arkon.alt" loading="lazy">
+            <h3 class="project-title">Arkon</h3>
+            <p class="project-label" data-i18n="proj.arkon.badge">Código abierto</p>
+            <p class="project-description" data-i18n="proj.arkon.line">Editor de código con IA, gratis y de código abierto.</p>
+            <ul class="project-tags">
+              <li class="project-tag">Node.js</li>
+              <li class="project-tag">VS Code API</li>
+              <li class="project-tag" data-i18n="proj.arkon.ai">IA</li>
+              <li class="project-tag">Open source</li>
+            </ul>
+            <a class="project-card-link project-cta" href="arkon.html" data-language-link data-i18n="proj.cta">Ver caso de estudio →</a>
+          </article>
+
+          <article class="panel project-card" id="proyecto-bolt">
+            <img class="project-thumb" width="640" height="400" src="assets/bolt/panel.png" alt="Ilustración de una red inalámbrica de Bolt Internet" data-i18n-alt="proj.bolt.alt" loading="lazy">
+            <h3 class="project-title">Bolt Internet</h3>
+            <p class="project-description" data-i18n="proj.bolt.line">Consola para un proveedor de internet inalámbrico: clientes, cobranza y control de MikroTik.</p>
+            <ul class="project-tags">
+              <li class="project-tag">React 19</li>
+              <li class="project-tag">Cloudflare Workers</li>
+              <li class="project-tag">Drizzle</li>
+              <li class="project-tag">MikroTik</li>
+            </ul>
+            <a class="project-card-link project-cta" href="bolt.html" data-language-link data-i18n="proj.cta">Ver caso de estudio →</a>
+          </article>
+
+          <article class="panel project-card" id="proyecto-credi-mujer">
+            <img class="project-thumb" width="640" height="400" src="assets/credi-mujer/panel.png" alt="Panel de Credi Mujer con información de clientas, préstamos y pagos" data-i18n-alt="proj.credi.alt" loading="lazy">
+            <h3 class="project-title">Credi Mujer</h3>
+            <p class="project-description" data-i18n="proj.credi.line">Sistema de microcréditos en producción: clientas, préstamos, cobranza en campo y contratos en PDF.</p>
+            <ul class="project-tags">
+              <li class="project-tag">React</li>
+              <li class="project-tag">Node.js</li>
+              <li class="project-tag">Express</li>
+              <li class="project-tag">PostgreSQL</li>
+            </ul>
+            <a class="project-card-link project-cta" href="credi-mujer.html" data-language-link data-i18n="proj.cta">Ver caso de estudio →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about reveal" id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <div class="container about-layout">
+        <div class="about-copy">
+          <h2 id="titulo-sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
+          <p><span lang="es">Soy desarrollador full stack. Me gusta construir sistemas completos para negocios reales: entender cómo trabajan, diseñar la base de datos y entregar una interfaz que la gente pueda usar sin capacitación.</span><span lang="en">I’m a full-stack developer. I like building complete systems for real businesses, from understanding how they work and designing the database to delivering an interface people can use without training.</span></p>
+          <p><span lang="es">Busco un puesto de medio tiempo donde pueda aportar desde el primer día y seguir creciendo.</span><span lang="en">I’m looking for a part-time role where I can contribute from day one and keep growing.</span></p>
+        </div>
+        <dl class="skills">
+          <div class="skill-row">
+            <dt class="skill-name">Frontend</dt>
+            <dd class="skill-value">React, Vite, JavaScript, HTML, CSS</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-name">Backend</dt>
+            <dd class="skill-value"><span lang="es">Node.js, Express, Python, APIs REST</span><span lang="en">Node.js, Express, Python, REST APIs</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-name"><span lang="es">Datos</span><span lang="en">Data</span></dt>
+            <dd class="skill-value">PostgreSQL, SQLite</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-name"><span lang="es">Herramientas</span><span lang="en">Tools</span></dt>
+            <dd class="skill-value">Git, GitHub, Linux (Ubuntu), VS Code</dd>
+          </div>
+          <div class="skill-row">
+            <dt class="skill-name"><span lang="es">IA</span><span lang="en">AI</span></dt>
+            <dd class="skill-value"><span lang="es">Claude Code, Codex, extensiones de VS Code</span><span lang="en">Claude Code, Codex, VS Code extensions</span></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section contact reveal" id="contacto" aria-labelledby="titulo-contacto">
+      <div class="container">
+        <h2 class="contact-title" id="titulo-contacto"><span lang="es">¿Tienes un proyecto o una vacante? Hablemos.</span><span lang="en">Have a project or an opening? Let’s talk.</span></h2>
+        <div class="contact-actions">
+          <a class="button button-primary button-icon" href="https://github.com/A-L-Z">
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Alejandro López Zacarías</span>
+      <span class="footer-note"><span lang="es">Hecho con HTML y CSS</span><span lang="en">Built with HTML and CSS</span></span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var nodes = document.querySelectorAll(".reveal");
+      var revealThreshold = 0.15;
+
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+
+          var viewportHeight = entry.rootBounds ? entry.rootBounds.height : window.innerHeight;
+          var canReachThreshold = entry.boundingClientRect.height * revealThreshold <= viewportHeight;
+          if (canReachThreshold && entry.intersectionRatio < revealThreshold) return;
+
+          entry.target.classList.replace("is-pending", "is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: [0, revealThreshold] });
+
+      nodes.forEach(function (el) {
+        observer.observe(el);
+        el.classList.add("is-pending");
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var systemTheme = window.matchMedia("(prefers-color-scheme: light)");
+      var selectedTheme;
+
+      try {
+        selectedTheme = window.localStorage.getItem("theme") || window.localStorage.getItem("portfolio-theme");
+      } catch {
+        // Si el almacenamiento está bloqueado, se usa la preferencia del sistema.
+      }
+
+      function updateToggle() {
+        var isDark = root.dataset.theme === "dark";
+        toggle.setAttribute("aria-label", root.lang === "en"
+          ? (isDark ? "Switch to light theme" : "Switch to dark theme")
+          : (isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"));
+      }
+
+      function syncSystemTheme() {
+        if (selectedTheme !== "dark" && selectedTheme !== "light") {
+          root.dataset.theme = systemTheme.matches ? "light" : "dark";
+        }
+        updateToggle();
+      }
+
+      document.addEventListener("portfolio-language-change", updateToggle);
+      syncSystemTheme();
+      toggle.hidden = false;
+      systemTheme.addEventListener("change", syncSystemTheme);
+
+      toggle.addEventListener("click", function () {
+        selectedTheme = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = selectedTheme;
+        updateToggle();
+
+        try {
+          window.localStorage.setItem("theme", selectedTheme);
+        } catch {
+          // La selección sigue activa en esta página.
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
